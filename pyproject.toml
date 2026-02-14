@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "allbase"
+version = "0.1.0"
+description = "Allbase CLI scaffold for OpenClaw Docker workflows"
+requires-python = ">=3.9"
+
+[project.scripts]
+allbase = "allbase.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["allbase*"]

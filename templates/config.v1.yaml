@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "gateway": {
+    "bindHost": "127.0.0.1",
+    "bindPort": 18789,
+    "authTokenEnabled": true
+  },
+  "docker": {
+    "image": "ghcr.io/openclaw/openclaw:latest",
+    "securityProfile": "compatible",
+    "workspaceMount": "~/allbase-workspace",
+    "stateVolume": "allbase_state"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": false,
+      "bot_token_ref": "secrets:telegram_bot_token",
+      "chat_id_ref": "state:telegram_chat_id"
+    }
+  },
+  "agents": {
+    "default": {
+      "enabled": true,
+      "profile": "default",
+      "model": "auto",
+      "workspace": "~/allbase-workspace/default",
+      "agentDir": "agents/default"
+    }
+  },
+  "routing": {
+    "bindings": []
+  },
+  "security": {
+    "defaultProfile": "compatible",
+    "profiles": {
+      "compatible": {
+        "readOnlyRootfs": false,
+        "sandboxNetwork": "restricted"
+      },
+      "strict": {
+        "readOnlyRootfs": true,
+        "sandboxNetwork": "none"
+      }
+    }
+  },
+  "backup": {
+    "defaultMode": "portable",
+    "encryption": {
+      "tool": "age",
+      "keySource": "passphrase"
+    }
+  },
+  "meta": {
+    "managedByVersion": "0.1.0",
+    "createdAt": "<generated>",
+    "updatedAt": "<generated>"
+  }
+}
